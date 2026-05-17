@@ -1,0 +1,27 @@
+### Variables
+@baseUrl = http://localhost:3000
+@songId = 1
+
+### Get all songs
+GET {{baseUrl}}/songs
+
+### Get a single song by ID
+GET {{baseUrl}}/songs/{{songId}}
+
+### Create a new song
+POST {{baseUrl}}/songs
+Content-Type: application/json
+
+{
+  "title": "New Song",
+  "artist": ["New Artist"],
+  "releaseDate": "2024-01-01",
+  "duration": 240
+}
+
+### Update an existing song
+PUT {{baseUrl}}/songs/{{songId}}
+
+
+### Delete a song
+DELETE {{baseUrl}}/songs/{{songId}}
