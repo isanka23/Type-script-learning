@@ -12,15 +12,19 @@ export class CreateSongDto {
   readonly title!: string;
 
   @IsArray()
-  @IsString({ each: true }) // Ensures every item in the array is a string
+  @IsString({ each: true })
   @IsNotEmpty()
-  readonly artist!: string[];
+  readonly artists!: string[];
 
   @IsNotEmpty()
   @IsDateString()
-  readonly releaseDate!: string; // Keep as string for simple validation
+  readonly releaseDate!: string;
 
   @IsNotEmpty()
-  @IsNumber() // Changed from MilitaryTime to match your JSON "240"
-  readonly duration!: number;
+  @IsNumber()
+  readonly duration!: number; // Fixed type from String to number to match @IsNumber()
+
+  @IsString()
+  @IsNotEmpty()
+  readonly lyrics!: string;
 }

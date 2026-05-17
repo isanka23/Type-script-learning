@@ -1,29 +1,13 @@
 import { Module } from '@nestjs/common';
 import { SongsController } from './songs.controller';
 import { SongsService } from './songs.service';
+import { TypeOrmModule } from 'node_modules/@nestjs/typeorm';
+import { Song } from './song.entity';
 
-const mockSongsService = {
-  findAll(){
-    return [{id:1, title:'song 1'}];
-  }
-}
 
 @Module({
+  imports: [TypeOrmModule.forFeature([Song])],
   controllers: [SongsController],
-  providers: [
-    //SongsService
-
-
-    // {
-    //   provide: SongsService,
-    //   useClass: SongsService,
-    // }
-    
-
-    {
-      provide: SongsService,
-      useValue: mockSongsService,
-    }
-  ]
+  providers: [SongsService],
 })
 export class SongsModule {}
