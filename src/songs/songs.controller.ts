@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  DefaultValuePipe,
   Delete,
   Get,
   HttpException,
@@ -9,6 +10,7 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
 import { SongsService } from './songs.service';
 import { CreateSongDto } from './dto/create-song-dto';
@@ -16,6 +18,7 @@ import { Song } from './song.entity';
 import { DeleteResult } from 'node_modules/typeorm';
 import { UpdateSongDto } from './dto/update-song-dto';
 import { UpdateResult } from 'node_modules/typeorm/browser';
+import { Pagination } from 'node_modules/nestjs-typeorm-paginate/dist';
 
 @Controller('songs')
 export class SongsController {
@@ -27,12 +30,16 @@ export class SongsController {
   }
 
   @Get()
-  findAll(): Promise<Song[]> {
-    try {
-      return this.songsService.findAll();
-    } catch (error) {
-      throw new HttpException('Failed to retrieve songs', 500);
-    }
+  findAll(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe)
+    page = 1,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe)
+    limit = 10,
+  ): Promise<Pagination<Song>> {
+    return this.songsService.paginate({
+      page,
+      limit,
+    });
   }
 
   @Get(':id')
@@ -48,7 +55,10 @@ export class SongsController {
 
   @Put(':id')
   update(
-    @Param('id', new ParseIntPipe({ errorHttpStatusCode: HttpStatus.NOT_ACCEPTABLE }))
+    @Param(
+      'id',
+      new ParseIntPipe({ errorHttpStatusCode: HttpStatus.NOT_ACCEPTABLE }),
+    )
     id: number,
     @Body() updateSongDto: UpdateSongDto,
   ): Promise<UpdateResult | Song> {
@@ -60,4 +70,3 @@ export class SongsController {
     return this.songsService.remove(id);
   }
 }
-

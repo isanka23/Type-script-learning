@@ -5,6 +5,7 @@ import { CreateSongDto } from './dto/create-song-dto';
 import { InjectRepository } from 'node_modules/@nestjs/typeorm';
 import { DeleteResult } from 'node_modules/typeorm/browser';
 import { UpdateSongDto } from './dto/update-song-dto';
+import { IPaginationOptions, paginate, Pagination } from 'node_modules/nestjs-typeorm-paginate/dist';
 
 @Injectable()
 export class SongsService {
@@ -56,5 +57,9 @@ export class SongsService {
 
     // 4. Safe to return! TypeScript knows it is definitely a 'Song' here, never 'null'
     return updatedSong;
+  }
+
+  async paginate(option:  IPaginationOptions): Promise<Pagination<Song>>{
+    return paginate<Song>(this.songsRepository, option);
   }
 }
